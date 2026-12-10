@@ -18,7 +18,7 @@ public class ColorStamper : MonoBehaviour, IPaletteReceiver
     public SellArea sellArea;
 
     private PlaceableItem _placeable;
-    private PaletteItem _currentItem;
+    public PaletteItem _currentItem;
     private bool _hasStamped;
     private float _stampTimer;
 
@@ -33,15 +33,15 @@ public class ColorStamper : MonoBehaviour, IPaletteReceiver
 
     }
 
-    private void OnEnable()
-    {
-        _placeable.OnRemovedEvent += HandleRemoved;
-    }
+    ////private void OnEnable()
+    ////{
+    ////    _placeable.OnRemovedEvent += HandleRemoved;
+    ////}
 
-    private void OnDisable()
-    {
-        _placeable.OnRemovedEvent -= HandleRemoved;
-    }
+    //private void OnDisable()
+    //{
+    //    _placeable.OnRemovedEvent -= HandleRemoved;
+    //}
 
     public bool AcceptPalette(PaletteItem item)
     {
@@ -161,7 +161,7 @@ public class ColorStamper : MonoBehaviour, IPaletteReceiver
         };
     }
 
-    private void HandleRemoved()
+    public void HandleRemoved()
     {
         if (_currentItem != null)
         {

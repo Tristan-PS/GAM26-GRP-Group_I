@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public interface IPaletteReceiver
@@ -15,8 +16,8 @@ public class PlaceableItem : MonoBehaviour
     public float moneyCost = 10;
     public float powerCost = 5;
     [Header("Local Machine Upgrades")]
-    public int level = 1;
-    public int maxLevel = 5;
+    public int level = 0;
+    public int maxLevel = 100;
     public float baseUpgradeCost = 25f;
     public float upgradeCostGrowth = 1.6f;
     public float speedBonusPerLevel = 0.25f; // +25% per level
@@ -73,9 +74,13 @@ public string requiredUnlockId = "";
 
     public void OnRemoved()
     {
+
         IsPlaced = false;
         OnRemovedEvent?.Invoke();
+   
     }
+
+
 
     public void SetDirection(Vector2Int direction)
     {

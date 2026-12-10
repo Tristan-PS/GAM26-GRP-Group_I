@@ -24,7 +24,9 @@ public class PaletteGenerator : MonoBehaviour
 
     private void Update()
     {
-        if (!autoGenerate || !_placeable.IsPlaced) return;
+        //if (!autoGenerate || !_placeable.IsPlaced) return;
+
+        if (!_placeable.IsPlaced || _placeable.level < 2) return ;
 
         float globalMult = ProgressionManager.Instance != null
         ? ProgressionManager.Instance.GetGlobalMultiplier(SkillTarget.PaletteGenerators)
