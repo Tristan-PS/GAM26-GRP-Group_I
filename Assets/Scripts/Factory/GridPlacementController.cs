@@ -213,9 +213,12 @@ public void ClearInspectedMachine()
         else if (_draggedPaletteItem != null)
                 gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection, _draggedPaletteItem);
         else if (_draggedPalette != null)
-            gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection, null, _draggedPalette);
+                 gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection, null, _draggedPalette);
+        else gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection);
 
-        _draggedItem = null;
+
+
+       _draggedItem = null;
         _draggedRenderer = null;
         _draggedPaletteItem = null;
         _draggedPalette = null;
@@ -231,10 +234,11 @@ public void ClearInspectedMachine()
         sellArea?.SetHighlighted(false);
         RestoreDraggedVisual();
         if (_draggedPaletteItem != null)
-        gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection, _draggedPaletteItem);
-
-        if(_draggedPalette != null)
-            gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection, null, _draggedPalette);
+        { gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection, _draggedPaletteItem); }
+        else if (_draggedPalette != null)
+        { gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection, null, _draggedPalette); }
+        else
+        { gridManager.TryPlaceExisting(_draggedItem, _dragOriginCell, _dragOriginDirection); }
 
         _draggedItem = null;
         _draggedRenderer = null;
@@ -268,14 +272,17 @@ public void ClearInspectedMachine()
         }
         if (_draggedPalette != null)
         {
-            _draggedPalette._currentItem.transform.position = insideGrid
-            ? gridManager.CellToWorldCenter(_hoveredCell)
-            : new Vector3(pointerWorldPos.x, pointerWorldPos.y, 0f);
+            if (_draggedPalette._currentItem != null)
+            {
+                _draggedPalette._currentItem.transform.position = insideGrid
+               ? gridManager.CellToWorldCenter(_hoveredCell)
+               : new Vector3(pointerWorldPos.x, pointerWorldPos.y, 0f);
+            }
         }
-
-            if (_draggedRenderer != null)
+       
+        if (_draggedRenderer != null)
             _draggedRenderer.color = canDrop ? validColor : invalidColor;
-            if(overSellArea) _draggedRenderer.color = sellColor;
+        if(overSellArea) _draggedRenderer.color = sellColor;
     }
 
     private void RestoreDraggedVisual()

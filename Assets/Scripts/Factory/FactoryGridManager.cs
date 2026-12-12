@@ -81,10 +81,13 @@ public class FactoryGridManager : MonoBehaviour
                 objects.transform.position = CellToWorldCenter(cell);
             }
         }
-        item.transform.position = CellToWorldCenter(cell);
+        // item.transform.position = CellToWorldCenter(cell);
         if (_palette != null)
         {
-            _palette._currentItem.transform.position = CellToWorldCenter(cell);
+            if (_palette._currentItem != null) 
+            {
+                _palette._currentItem.transform.position = CellToWorldCenter(cell);
+            } 
         }
         item.OnPlaced(this, cell, direction);
         SyncPowerLoad();
